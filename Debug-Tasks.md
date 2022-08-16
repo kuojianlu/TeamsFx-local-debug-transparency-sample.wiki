@@ -104,6 +104,19 @@ This sections shows the details of each task.
     }
 ```
 
+#### Arguments
+| Arguments       | Type    | Required | Description                                                                                                   |
+|-----------------|---------|----------|---------------------------------------------------------------------------------------------------------------|
+| projects        | object  | required | The configuration for each subproject.                                                                        |
+| forceUpdate     | boolean | optional | Default: false. The `fx-extension.npm-install` command will skip to install the dependencies if they are not changed. If force update equals to `true`, the npm install command will always be executed. |
+
+##### Project Configuration
+| Arguments       | Type   | Required | Description                                                                                                     |
+|-----------------|--------|----------|-----------------------------------------------------------------------------------------------------------------|
+| npmInstallArgs  | array  | optional | The args of the `npm install` command. e.g. `["--no-audit"]` means execute the `npm install --no-audit` command.|
+| cwd             | string | required | Target folder.                                                                                                  |
+
+
 ### Install Azure Functions binding extensions
 
 ### Start local tunnel
