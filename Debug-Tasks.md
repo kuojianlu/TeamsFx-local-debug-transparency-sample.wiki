@@ -30,6 +30,42 @@ This sections shows the details of each task.
 
 ### Validate & Install prerequisites
 
+####Sample
+
+```json
+"tasks": [
+    {
+        "label": "Validate & Install prerequisites",
+        "type": "shell",
+        "command": "exit ${input:validate-and-install-prerequisites}"
+    }
+],
+"inputs": [
+{
+        "id": "validate-and-install-prerequisites",
+        "type": "command",
+        "command": "fx-extension.check-prerequisites",
+        "args": {
+            "prerequisites": [
+               "nodejs",
+               "m365Account",
+               "localCertificate",
+               "azureFunctionsCoreTools",
+               "ngrokBinary",
+               "portsOccupation"
+            ],
+            "portsOccupation": [53000, 3978, 9239]
+        }
+    }
+]
+```
+
+#### Arguments
+| Arguments       | type   | required | description                                                                                                                               |
+|-----------------|--------|----------|-------------------------------------------------------------------------------------------------------------------------------------------|
+| prerequisites   | array  | required | The enabled prerequisite checkers. Checkers: nodejs, m365Account, devCertificate, azureFunctionsCoreTools, dotnet, ngrok, portsOccupation |
+| portsOccupation | array  | required | The ports to check if they are in use.                                                                                                    
+
 ### Install NPM packages
 
 ### Install Azure Functions binding extensions
