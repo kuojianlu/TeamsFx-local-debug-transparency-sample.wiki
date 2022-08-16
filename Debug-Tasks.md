@@ -167,6 +167,11 @@ This sections shows the details of each task.
 ]
 ```
 
+#### Arguments
+| Argument | Type | Required | Description
+|--|--|--|--
+| manifestPackagePath | string | required | Teams manifest app package path.
+
 ### Start services
 
 ## Frequently Asked Questions
