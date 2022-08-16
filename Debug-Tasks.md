@@ -147,6 +147,12 @@ This sections shows the details of each task.
 ]
 ```
 
+Arguments
+| Argument | Type | Required | Description
+|--|--|--|--
+| enabledSteps | array of string | required | The running steps.
+| appConfigs | object | required | The configurations.
+
 ### Build & Upload Teams manifest
 
 #### Sample
