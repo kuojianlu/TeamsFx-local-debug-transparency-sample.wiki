@@ -68,6 +68,35 @@ This sections shows the details of each task.
 
 ### Install NPM packages
 
+#### Sample
+```json
+"tasks": [
+    {
+        "label": "Install NPM packages",
+        "type": "shell",
+        "command": "exit ${input:install-npm-packages}"
+    }
+],
+"inputs": [
+    {
+        "id": "install-npm-packages",
+        "type": "command",
+        "command": "fx-extension.npm-install",
+        "args": {
+            "tab": {
+                "npmInstallArgs": ["--no-audit"],
+                "cwd": "${teamsfx:workspaceFolder}/tabs",
+                "forceUpdate": false
+            },
+            "bot": {
+                "npmInstallArgs": ["--no-audit"],
+                "cwd": "${teamsfx:workspaceFolder}/bot",
+                "forceUpdate": false
+            }
+        }
+    }
+```
+
 ### Install Azure Functions binding extensions
 
 ### Start local tunnel
