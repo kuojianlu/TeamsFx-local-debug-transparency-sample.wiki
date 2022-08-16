@@ -270,7 +270,7 @@ User can modify `env.path` to a custom dotnet path.
 #### Arguments
 | Argument | Type | Required | Description
 |--|--|--|--
-| `manifestPackagePath` | string | required | Teams manifest app package path. If the value is `${auto}`, TeamsFx will build and upload the manifest according to the template in `templates/appPackage/manifest.template.json`. If the value is a folder, TeamsFx will build and upload the specified manifest. If the value is a `.zip` file, TeamsFx will upload the manifest without building.
+| `manifestPackagePath` | string | required | Teams manifest app package path. <br/> If the value is `${auto}`, TeamsFx will build and upload the manifest according to the template in `templates/appPackage/manifest.template.json`. <br/> If the value is a folder, TeamsFx will build and upload the specified manifest. <br/> If the value is a `.zip` file, TeamsFx will upload the manifest without building.
 
 ### Start services
 #### Sample
@@ -361,3 +361,15 @@ User can modify `env.path` to a custom dotnet path.
 ```
 
 ## Frequently Asked Questions
+### How to customize the service ports?
+For frontend:
+1. Set the `PORT` environment variable in `tabs/.env.teamsfx.local`.
+2. Set the `tabBaseUrl` config in `.vscode/tasks.json`.
+
+For bot:
+1. Set the port value in bot service code or set the port environment variable in `bot/.env.teamsfx.local`.
+
+For backend:
+1. Set the port value in the start script in api/package.json.
+2. If SSO is enabled, set the `REACT_APP_FUNC_ENDPOINT` environment variable in `tabs/.env.teamsfx.local`, set the `API_ENDPOINT` environment variable in `api/.env.teamsfx.local`.
+3. If SSO is enabled and bot is included, set set the `API_ENDPOINT` environment variable in `bot/.env.teamsfx.local`.
