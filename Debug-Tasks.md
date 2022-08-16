@@ -176,7 +176,7 @@ This sections shows the details of each task.
 #### Arguments
 | Argument | Type | Required | Description
 |--|--|--|--
-| manifestPackagePath | string | required | Teams manifest app package path.
+| manifestPackagePath | string | required | Teams manifest app package path. If the value is `${auto}`, TeamsFx will build and upload the manifest according to the template in `templates/appPackage/manifest.template.json`. If the value is a folder, TeamsFx will build and upload the specified manifest. If the value is a `.zip` file, TeamsFx will upload the manifest without building.
 
 ### Start services
 
