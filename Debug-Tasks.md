@@ -49,12 +49,12 @@ This sections shows the details of each task.
             "prerequisites": [
                "nodejs",
                "m365Account",
-               "devCertificate",
-               "azureFunctionsCoreTools",
+               "devCert",
+               "func",
                "ngrok",
-               "portsOccupation"
+               "ports"
             ],
-            "portsOccupation": [53000, 3978, 9239]
+            "ports": [53000, 3978, 9239]
         }
     }
 ]
@@ -62,9 +62,9 @@ This sections shows the details of each task.
 
 #### Arguments
 | Arguments       | type   | required | description                                                                                                                               |
-|-----------------|--------|----------|-------------------------------------------------------------------------------------------------------------------------------------------|
-| prerequisites   | array  | required | The enabled prerequisite checkers. Checkers: nodejs, m365Account, devCertificate, azureFunctionsCoreTools, dotnet, ngrok, portsOccupation |
-| portsOccupation | array  | required | The ports to check if they are in use.                                                                                                    
+|-----------------|--------|----------|------------------------------------------------------------------------------------------------------------|
+| prerequisites   | array  | required | The enabled prerequisite checkers. Checkers: nodejs, m365Account, devCert, azureFunc, dotnet, ngrok, ports |
+| ports           | array  | required | The ports to check if they are in use.                                                                     |
 
 ### Install NPM packages
 
@@ -83,16 +83,17 @@ This sections shows the details of each task.
         "type": "command",
         "command": "fx-extension.npm-install",
         "args": {
-            "tab": {
-                "npmInstallArgs": ["--no-audit"],
-                "cwd": "${teamsfx:workspaceFolder}/tabs",
-                "forceUpdate": false
-            },
-            "bot": {
-                "npmInstallArgs": ["--no-audit"],
-                "cwd": "${teamsfx:workspaceFolder}/bot",
-                "forceUpdate": false
-            }
+            "projects": [
+                {
+                    "npmInstallArgs": ["--no-audit"],
+                    "cwd": "${teamsfx:workspaceFolder}/tabs"
+                },
+                {
+                    "npmInstallArgs": ["--no-audit"],
+                    "cwd": "${teamsfx:workspaceFolder}/bot"
+                }
+            ],
+            "forceUpdate": false
         }
     }
 ```
