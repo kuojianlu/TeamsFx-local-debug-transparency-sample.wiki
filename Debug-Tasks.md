@@ -147,7 +147,7 @@ This sections shows the details of each task.
 ]
 ```
 
-Arguments
+#### Arguments
 | Argument | Type | Required | Description
 |--|--|--|--
 | `enabledSteps` | array of string | required | The running steps. The values are pre-defined by TeamsFx. `registerBot`: register a Bot. `registerSSOAAD`: register an AAD app for SSO. `generateEnv`: generate the environment variables for local services.
