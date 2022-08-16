@@ -27,6 +27,7 @@ Like [VS Code variable reference](https://code.visualstudio.com/docs/editor/vari
 |--|--
 | `${teamsfx:workspaceFolder}` | The path of the folder opened in VS Code.
 | `${teamsfx:botTunnelEndpoint}` | The tunnel endpoint for bot that is created in **Start local tunnel** task.
+| `${teamsfx:ngrokBinFolder}` | The ngrok bin folder installed by TeamsFx. If teamsfx cannot find ngrok, it will automatically download ngrok and return the ngrok bin folder.
 | `${auto}` | A placeholder. TeamsFx will automatically resolve its value.
 
 ## Task Definition
@@ -139,6 +140,25 @@ This sections shows the details of each task.
 User can modify `env.path` to a custom dotnet path.
 
 ### Start local tunnel
+#### Sample
+```json
+{
+    "label": "Start local tunnel",
+    "type": "teamsfx",
+    "command": "start-local-tunnel",
+    "args": {
+        "configFile": "${teamsfx:workspaceFolder}/.fx/configs/ngrok.yml",
+        "binFolder": "${teamsfx:ngrokBinFolder}",
+        "reuse": false
+    },
+    "isBackground": true,
+    "problemMatcher": "$teamsfx-local-tunnel-watch",
+    "presentation": {
+        "reveal": "silent"
+     }
+}
+```
+
 
 ### Prepare Teams App dependencies
 
