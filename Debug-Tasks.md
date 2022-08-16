@@ -49,9 +49,9 @@ This sections shows the details of each task.
             "prerequisites": [
                "nodejs",
                "m365Account",
-               "localCertificate",
+               "devCertificate",
                "azureFunctionsCoreTools",
-               "ngrokBinary",
+               "ngrok",
                "portsOccupation"
             ],
             "portsOccupation": [53000, 3978, 9239]
