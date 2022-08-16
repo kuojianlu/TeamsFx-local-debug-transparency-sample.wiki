@@ -150,8 +150,8 @@ This sections shows the details of each task.
 #### Arguments
 | Argument | Type | Required | Description
 |--|--|--|--
-| `enabledSteps` | array of string | required | The running steps. The values are pre-defined by TeamsFx. <br/> `registerBot`: register a Bot. `registerSSOAAD`: register an AAD app for SSO. `generateEnv`: generate the environment variables for local services.
-| `appConfigs` | object | required | The configurations.
+| `enabledSteps` | array of string | required | The running steps. The values are pre-defined by TeamsFx. <br/> `registerBot`: register a Bot. <br/> `registerSSOAAD`: register an AAD app for SSO. <br/> `generateEnv`: generate the environment variables for local services.
+| `appConfigs` | object | required | The configurations. <br/> For Tab: `tabBaseUrl`. <br/> For SSO: `aadObjectId`, `aadClientId`, `aadClientSecret`. <br> For Bot: 
 
 ### Build & Upload Teams manifest
 
