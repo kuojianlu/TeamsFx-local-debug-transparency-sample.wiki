@@ -35,6 +35,22 @@ This sections shows the details of each task.
 
 ### Start Teams App Locally
 
+```json
+{
+    "label": "Start Teams App Locally",
+    "dependsOn": [
+        "Validate & Install prerequisites",
+        "Install NPM packages",
+        "Install Azure Functions binding extensions",
+        "Start local tunnel",
+        "Prepare Teams App dependencies",
+        "Build & Upload Teams manifest",
+        "Start services"
+    ],
+    "dependsOrder": "sequence"
+}
+```
+
 ### Validate & Install prerequisites
 
 #### Sample
