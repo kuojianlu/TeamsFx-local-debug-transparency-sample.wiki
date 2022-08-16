@@ -237,8 +237,8 @@ User can modify `env.path` to a custom dotnet path.
 | `aadObjectId` | string | optional | The object id of the AAD app for SSO. Set this config to use an existing AAD app. If the value is `${auto}`, TeamsFx will register an AAD app.
 | `aadClientId` | string | optional | The client id of the AAD app for SSO. Set this config to use an existing AAD app. If the value is `${auto}`, TeamsFx will register an AAD app.
 | `aadClientSecret` | string | optional | The client secret of the AAD app for SSO. Set this config to use an existing AAD app. If the value is `${auto}`, TeamsFx will register an AAD app.
-| botId | string | optional | the bot id. Set this config to use an existing bot. If the value is `${auto}`, TeamsFx will register a bot.
-| botPassword | string | optional | The bot password. Set this config to use an existing bot. If the value is `${auto}`, TeamsFx will register a bot.
+| `botId` | string | optional | The bot id. Set this config to use an existing bot. If the value is `${auto}`, TeamsFx will register a bot.
+| `botPassword` | string | optional | The bot password. Set this config to use an existing bot. If the value is `${auto}`, TeamsFx will register a bot.
 | `botMessagingEndpoint` | string | required | The bot messaging endpoint.
 
 ### Build & Upload Teams manifest
