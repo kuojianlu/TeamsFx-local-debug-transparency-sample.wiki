@@ -6,7 +6,7 @@ A TeamsFx project has pre-defined a set of VSCode tasks in its `.vscode/tasks.js
 
 Aligning with the official VSCode schema, the `tasks.json` contains **tasks** and **inputs** top-level properties. The **tasks** define all the tasks and execution sequence used by Teams Toolkit, while the **inputs** define the required args when calling Teams Toolkit commands. Following shows the summary of those pre-defined tasks:
 
-|Task Label|Description|Where to customize|
+|<div style="width:240px"><strong>Task Label</strong></div>|Description|Where to customize|
 |-----|-----|-----|
 |**Start Teams App Locally**|The entry task of debug, to be referenced by `launch.json`.|Adjust its `dependsOn` array.|
 |**Validate & Install prerequisites**|Check and auto-resolve prerequisites required by local debug.|Edit `args` object in its input.|
