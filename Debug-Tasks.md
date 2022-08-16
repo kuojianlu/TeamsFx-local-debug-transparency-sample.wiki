@@ -363,13 +363,17 @@ User can modify `env.path` to a custom dotnet path.
 ## Frequently Asked Questions
 ### How to customize the service ports?
 For frontend:
+1. Change the `ports` in the `Validate & Install prerequisites` task.
 1. Set the `PORT` environment variable in `tabs/.env.teamsfx.local`.
 2. Set the `tabBaseUrl` config in `.vscode/tasks.json`.
 
 For bot:
+1. Change the `ports` in the `Validate & Install prerequisites` task.
+1. Update the bot tunnel in the ngrok config file `.fx/config/ngrok.yml`.
 1. Set the port value in bot service code or set the port environment variable in `bot/.env.teamsfx.local`.
 
 For backend:
+1. Change the `ports` in the `Validate & Install prerequisites` task.
 1. Set the port value in the start script in api/package.json.
 2. If SSO is enabled, set the `REACT_APP_FUNC_ENDPOINT` environment variable in `tabs/.env.teamsfx.local`, set the `API_ENDPOINT` environment variable in `api/.env.teamsfx.local`.
 3. If SSO is enabled and bot is included, set set the `API_ENDPOINT` environment variable in `bot/.env.teamsfx.local`.
@@ -394,3 +398,18 @@ Method 2:
 ### How to use my own bot messaging endpoint?
 1. Remove `Start local tunnel` dependency from `Start Teams App Locally` task.
 2. Set the `botMessagingEndpoint` config in `.vscode/tasks.json`.
+
+### How to install the packages for an existing app which the package manager is not npm?
+If the package manager is yarn, PNPM or other tools, user can use a self-defined task instead.
+#### Sample
+```
+{
+    "label": "install packages",
+    "type": "shell",
+    "command": "yarn"
+    "options": {
+        "cwd": "${workspaceFolder}"
+    }
+}
+```
+
