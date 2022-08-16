@@ -159,6 +159,15 @@ User can modify `env.path` to a custom dotnet path.
 }
 ```
 
+#### Arguments
+
+| Arguments       | Type    | Required | Description                                                                                                                                                                                             |
+|-----------------|---------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| configFile      | string  | required | The ngrok config file path. It should include the bot tunnel config. The config file schema can be found in [this document](https://ngrok.com/docs/ngrok-agent/config#config-ngrok-tunnel-definitions ) |
+| binFolder       | string  | required | The ngrok bin folder.                                                                                                                                                                                   |
+| reuse           | boolean | optional | Default: false. The value `false` means to auto terminate this task when debug stops. The value `true` means to keep the task executing when debug stops.                                               |
+
+
 
 ### Prepare Teams App dependencies
 
