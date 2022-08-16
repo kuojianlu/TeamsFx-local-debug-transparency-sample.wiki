@@ -228,7 +228,18 @@ User can modify `env.path` to a custom dotnet path.
 | Argument | Type | Required | Description
 |--|--|--|--
 | `enabledSteps` | array of string | required | The running steps. The values are pre-defined by TeamsFx. <br/> `registerBot`: register a Bot. <br/> `registerSSOAAD`: register an AAD app for SSO. <br/> `generateEnv`: generate the environment variables for local services.
-| `appConfigs` | object | required | The configurations. <br/> For Tab: `tabBaseUrl` is the base url that the Tab app will be hosted on. <br/> For SSO: `aadObjectId`, `aadClientId`, `aadClientSecret` are the existing AAD information. <br> For Bot: `botId`, `botPassword` are the existing bot information. `botMessagingEndpoint` is the bot messaging endpoint.
+| `appConfigs` | object | required | The configurations.
+
+##### appConfigs
+| Argument | Type | Required | Description
+|--|--|--|--
+| `tabBaseUrl` | string | required | The base url that the Tab app will be hosted on.
+| `aadObjectId` | string | optional | The object id of the AAD app for SSO. Set this config to use an existing AAD app. If the value is `${auto}`, TeamsFx will register an AAD app.
+| `aadClientId` | string | optional | The client id of the AAD app for SSO. Set this config to use an existing AAD app. If the value is `${auto}`, TeamsFx will register an AAD app.
+| `aadClientSecret` | string | optional | The client secret of the AAD app for SSO. Set this config to use an existing AAD app. If the value is `${auto}`, TeamsFx will register an AAD app.
+| botId | string | optional | the bot id. Set this config to use an existing bot. If the value is `${auto}`, TeamsFx will register a bot.
+| botPassword | string | optional | The bot password. Set this config to use an existing bot. If the value is `${auto}`, TeamsFx will register a bot.
+| `botMessagingEndpoint` | string | required | The bot messaging endpoint.
 
 ### Build & Upload Teams manifest
 
