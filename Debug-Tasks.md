@@ -142,6 +142,30 @@ This sections shows the details of each task.
 
 ### Build & Upload Teams manifest
 
+#### Sample
+```json
+"tasks": [
+    {
+        "label": "Build & Upload teams manifest",
+        "type": "shell",
+        "command": "exit ${input:build-and-upload-teams-manifest}",
+        "presentation": {
+            "reveal": "never"
+        }
+    },
+],
+"inputs": [
+    {
+        "id": "build-and-upload-teams-manifest",
+        "type": "command",
+        "command": "fx-extension.prepare-manifest",
+        "args": {
+            "manifestPackagePath": "${auto}"
+        }
+    }
+]
+```
+
 ### Start services
 
 ## Frequently Asked Questions
