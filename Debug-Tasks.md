@@ -4,7 +4,7 @@ A TeamsFx project has pre-defined a set of VSCode tasks in its `.vscode/tasks.js
 
 ## Overall Contract
 
-Aligning with the official VSCode schema, the `tasks.json` contains **tasks** and **inputs** top-level properties. The **tasks** define all the tasks and execution sequence used by Teams Toolkit, while the **inputs** define the required args when calling Teams Toolkit commands. Following shows the summary of those pre-defined tasks:
+Aligning with the official VSCode schema, the `tasks.json` contains **`tasks`** and **`inputs`** top-level properties. The **`tasks`** define all the tasks and execution sequence used by Teams Toolkit, while the **`inputs`** define the required args when calling Teams Toolkit commands. Following shows the summary of those pre-defined tasks:
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Task&nbsp;Label&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description |
 |-----|-----|
@@ -22,6 +22,7 @@ Aligning with the official VSCode schema, the `tasks.json` contains **tasks** an
 > For customization, some tasks directly contain `args` and some tasks have `args` in their inputs. All the `args` can be editted. See each section of task definition about the `args` schema.
 
 ### TeamsFx Variable Reference
+Like VS Code variable reference, TeamsFx has pre-defined some variables to be referenced in the **`inputs`** section.
 
 ## Task Definition
 This sections shows the details of each task.
