@@ -103,6 +103,43 @@ This sections shows the details of each task.
 
 ### Prepare Teams App dependencies
 
+#### Sample
+```json
+"tasks": [
+    {
+        "label": "Prepare Teams App dependencies",
+        "type": "shell",
+        "command": "exit ${input:prepare-teams-app-dependencies}",
+        "presentation": {
+            "reveal": "never"
+        }
+    }
+],
+"inputs": [
+    {
+        "id": "prepare-teams-app-dependencies",
+        "type": "command",
+        "command": "fx-extension.prepare-app-dependencies",
+        "args": {
+            "enabledSteps": [
+                "registerBot",
+                "registerSSOAAD",
+                "generateEnv"
+            ],
+            "appConfigs": {
+                "tabBaseUrl": "https://localhost:53000",
+                "aadObjectId": "${auto}",
+                "aadClientId": "${auto}",
+                "aadClientSecret": "${auto}",
+                "botId": "${auto}",
+                "botPassword": "${auto}",
+                "botMessagingEndpoint": "${teamsfx:botTunnelEndpoint}/api/messages"
+            }
+        }
+    }
+]
+```
+
 ### Build & Upload Teams manifest
 
 ### Start services
