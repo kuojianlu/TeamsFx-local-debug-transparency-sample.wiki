@@ -6,18 +6,20 @@ A TeamsFx project has pre-defined a set of VSCode tasks in its `.vscode/tasks.js
 
 Aligning with the official VSCode schema, the `tasks.json` contains **tasks** and **inputs** top-level properties. The **tasks** define all the tasks and execution sequence used by Teams Toolkit, while the **inputs** define the required args when calling Teams Toolkit commands. Following shows the summary of those pre-defined tasks:
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Task&nbsp;Label&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description | Where to customize |
-|-----|-----|-----|
-| **Start Teams App Locally** | The entry task of debug, to be referenced by `launch.json`. | Edit `dependsOn`. |
-| **Validate & Install prerequisites** | Check and auto-resolve prerequisites required by local debug. | Edit `args` in its input. |
-| **Install NPM packages** | NPM install for each sub-project. | Edit `args` in its input. |
-| **Install Azure Functions binding extensions** | Install extension for Azure Functions sub-project. | Edit `command` and `options`. |
-| **Start local tunnel** | Start local tunneling for bot sub-project. | Edit `args`. |
-| **Prepare Teams App dependencies** | Register resources for Teams App and prepare local launch information. | Edit `args` in its input. |
-| **Build & Upload Teams manifest** | Build then upload Teams App manifest. | Edit `args` in its input. |
-| **Start services** | Launch all local services. | Edit its dependent tasks. |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Task&nbsp;Label&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description |
+|-----|-----|
+| **Start Teams App Locally** | The entry task of debug, to be referenced by `launch.json`. |
+| **Validate & Install prerequisites** | Check and auto-resolve prerequisites required by local debug. |
+| **Install NPM packages** | NPM install for each sub-project. |
+| **Install Azure Functions binding extensions** | Install extension for Azure Functions sub-project. |
+| **Start local tunnel** | Start local tunneling for bot sub-project. |
+| **Prepare Teams App dependencies** | Register resources for Teams App and prepare local launch information. |
+| **Build & Upload Teams manifest** | Build then upload Teams App manifest. |
+| **Start services** | Launch all local services. |
 
 > Note: Depend on your project type, your `tasks.json` may contain a subset of above tasks.
+>
+> For customization, some tasks directly contain `args` and some tasks have `args` in their inputs. All the `args` can be editted. See each section of task definition about the `args` schema.
 
 ### TeamsFx Variable Reference
 
