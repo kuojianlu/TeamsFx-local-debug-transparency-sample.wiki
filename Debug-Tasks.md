@@ -273,5 +273,91 @@ User can modify `env.path` to a custom dotnet path.
 | `manifestPackagePath` | string | required | Teams manifest app package path. If the value is `${auto}`, TeamsFx will build and upload the manifest according to the template in `templates/appPackage/manifest.template.json`. If the value is a folder, TeamsFx will build and upload the specified manifest. If the value is a `.zip` file, TeamsFx will upload the manifest without building.
 
 ### Start services
+#### Sample
+```json
+{
+    "label": "Start services",
+    "dependsOn": [
+        "Start frontend",
+        "Start backend",
+        "Start bot"
+    ]
+},
+{
+    "label": "Start frontend",
+    "type": "shell",
+    "command": "npm run dev:teamsfx",
+    "isBackground": true,
+    "options": {
+        "cwd": "${workspaceFolder}/tabs"
+    },
+    "problemMatcher": {
+        "pattern": {
+            "regexp": "^.*$",
+            "file": 0,
+            "location": 1,
+            "message": 2
+        },
+        "background": {
+            "activeOnStart": true,
+            "beginsPattern": ".*",
+            "endsPattern": "Compiled|Failed"
+        }
+    }
+},
+{
+    "label": "Start backend",
+    "type": "shell",
+    "command": "npm run dev:teamsfx",
+    "isBackground": true,
+    "options": {
+        "cwd": "${workspaceFolder}/api",
+        "env": {
+            "PATH": "${command:fx-extension.get-func-path}${env:PATH}"
+        }
+    },
+    "problemMatcher": {
+        "pattern": {
+            "regexp": "^.*$",
+            "file": 0,
+            "location": 1,
+            "message": 2
+        },
+        "background": {
+            "activeOnStart": true,
+            "beginsPattern": "^.*(Job host stopped|signaling restart).*$",
+            "endsPattern": "^.*(Worker process started and initialized|Host lock lease acquired by instance ID).*$"
+        }
+    },
+    "presentation": {
+        "reveal": "silent"
+    }
+},
+{
+    "label": "Start bot",
+    "type": "shell",
+    "command": "npm run dev:teamsfx",
+    "isBackground": true,
+    "options": {
+        "cwd": "${workspaceFolder}/bot"
+    },
+    "problemMatcher": {
+        "pattern": {
+            "regexp": "^.*$",
+            "file": 0,
+            "location": 1,
+            "message": 2
+        },
+        "background": {
+            "activeOnStart": true,
+            "beginsPattern": "[nodemon] starting",
+            "endsPattern": "restify listening to|Bot/ME service listening at|[nodemon] app crashed"
+        }
+    },
+    "presentation": {
+        "reveal": "silent"
+    }
+}
+```
 
 ## Frequently Asked Questions
