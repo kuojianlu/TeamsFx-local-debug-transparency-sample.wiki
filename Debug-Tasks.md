@@ -25,9 +25,9 @@ Aligning with the official VSCode schema, the `tasks.json` contains **`tasks`** 
 Like [VS Code variable reference](https://code.visualstudio.com/docs/editor/variables-reference), TeamsFx has pre-defined some variables to be referenced in the **`inputs`** section.
 | Variable | Description
 |--|--
-| ${teamsfx:workspaceFolder} | The path of the folder opened in VS Code.
-| ${teamsfx:botTunnelEndpoint} | The tunnel endpoint for bot.
-| ${auto} | A placeholder. TeamsFx will automatically resolve its value.
+| `${teamsfx:workspaceFolder}` | The path of the folder opened in VS Code.
+| `${teamsfx:botTunnelEndpoint}` | The tunnel endpoint for bot.
+| `${auto}` | A placeholder. TeamsFx will automatically resolve its value.
 
 ## Task Definition
 This sections shows the details of each task.
