@@ -26,7 +26,7 @@ Like [VS Code variable reference](https://code.visualstudio.com/docs/editor/vari
 | Variable | Description
 |--|--
 | `${teamsfx:workspaceFolder}` | The path of the folder opened in VS Code.
-| `${teamsfx:botTunnelEndpoint}` | The tunnel endpoint for bot.
+| `${teamsfx:botTunnelEndpoint}` | The tunnel endpoint for bot that is created in **Start local tunnel** task.
 | `${auto}` | A placeholder. TeamsFx will automatically resolve its value.
 
 ## Task Definition
