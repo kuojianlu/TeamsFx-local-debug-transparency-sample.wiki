@@ -373,3 +373,24 @@ For backend:
 1. Set the port value in the start script in api/package.json.
 2. If SSO is enabled, set the `REACT_APP_FUNC_ENDPOINT` environment variable in `tabs/.env.teamsfx.local`, set the `API_ENDPOINT` environment variable in `api/.env.teamsfx.local`.
 3. If SSO is enabled and bot is included, set set the `API_ENDPOINT` environment variable in `bot/.env.teamsfx.local`.
+
+### How to use the existing AAD app for SSO?
+Method 1:
+1. Set the `aadObjectId`, `aadClientId`, `aadClientSecret` config in `.vscode/tasks.json`.
+
+Method 2:
+1. Set the `aadObjectId`, `aadClientId` config in `.vscode/tasks.json`.
+2. If bot is included, set the `M365_CLIENT_SECRET` environment variable in `bot/.env.teamsfx.local`.
+3. If backend is included, set the `M365_CLIENT_SECRET` environment variable in `api/.env.teamsfx.local`.
+
+### How to use the existing bot?
+Method 1:
+1. Set the `botId`, `botPassword` config in `.vscode/tasks.json`.
+
+Method 2:
+1. Set the `botId` config in `.vscode/tasks.json`.
+2. set the `BOT_PASSWORD` environment variable in `bot/.env.teamsfx.local`.
+
+### How to use my own bot messaging endpoint?
+1. Remove `Start local tunnel` dependency from `Start Teams App Locally` task.
+2. Set the `botMessagingEndpoint` config in `.vscode/tasks.json`.
