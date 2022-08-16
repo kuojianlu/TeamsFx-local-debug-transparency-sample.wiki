@@ -107,7 +107,7 @@ This sections shows the details of each task.
 #### Arguments
 | Arguments       | Type    | Required | Description                                                                                                   |
 |-----------------|---------|----------|---------------------------------------------------------------------------------------------------------------|
-| projects        | object  | required | The configuration for each subproject.                                                                        |
+| projects        | array   | required | The configuration for each subproject.                                                                        |
 | forceUpdate     | boolean | optional | Default: false. The `fx-extension.npm-install` command will skip to install the dependencies if they are not changed. If force update equals to `true`, the npm install command will always be executed. |
 
 ##### Project Configuration
@@ -118,6 +118,25 @@ This sections shows the details of each task.
 
 
 ### Install Azure Functions binding extensions
+#### Sample
+```json
+{
+    "label": "Install Azure Functions binding extensions",
+    "type": "shell",
+    "command": "dotnet extensions.csproj -o ./bin --ignore-failed-sources",
+    "options": {
+        "cwd": "${workspaceFolder}/api",
+        "env": {
+            "PATH": "${command:fx-extension.get-dotnet-path}${env:PATH}"
+        }
+    },
+    "presentation": {
+        "reveal": "silent"
+    }
+}
+```
+#### Arguments
+User can modify `env.path` to a custom dotnet path.
 
 ### Start local tunnel
 
