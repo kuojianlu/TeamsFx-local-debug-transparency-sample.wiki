@@ -30,7 +30,7 @@ This sections shows the details of each task.
 
 ### Validate & Install prerequisites
 
-####Sample
+#### Sample
 
 ```json
 "tasks": [
