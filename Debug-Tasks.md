@@ -1,10 +1,10 @@
 # TeamsFx Debug Tasks
 
-A TeamsFx project has pre-defined a set of VSCode tasks in its `.vscode/tasks.json`. These tasks call TeamsFx-specific commands with corresponding arguments. This page shows the details about how these tasks are defined and how to customize with your own args.
+A TeamsFx project has pre-defined a set of VSCode tasks in its `.vscode/tasks.json`. These tasks are for local debug and have corresponding arguments as inputs. This page shows the details about how these tasks are defined and how to customize with your own args.
 
 ## Overall Contract
 
-Aligning with the official VSCode schema, the `tasks.json` contains **`tasks`** and **`inputs`** top-level properties. The **`tasks`** define all the tasks and execution sequence used by Teams Toolkit, while the **`inputs`** define the required args when calling Teams Toolkit commands. Following shows the summary of those pre-defined tasks:
+Aligning with the official VSCode schema, the `tasks.json` contains **`tasks`** top-level propertie, which defines all the tasks and execution sequence used by Teams Toolkit. Following shows the summary of those pre-defined tasks:
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Task&nbsp;Label&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description |
 |-----|-----|
@@ -13,37 +13,35 @@ Aligning with the official VSCode schema, the `tasks.json` contains **`tasks`** 
 | **Install NPM packages** | NPM install for each sub-project. |
 | **Install Azure Functions binding extensions** | Install extension for Azure Functions sub-project. |
 | **Start local tunnel** | Start local tunneling for bot sub-project. |
-| **Prepare Teams App dependencies** | Register resources for Teams App and prepare local launch information. |
+| **Setup Tab** | Prepare local launch information for Tab. |
+| **Setup Bot** | Register resources and prepare local launch information for Bot. |
+| **Setup SSO** | Register resources and prepare local launch information for SSO functionality. |
 | **Build & Upload Teams manifest** | Build then upload Teams App manifest. |
 | **Start services** | Launch all local services. |
 
 > Note: Depend on your project type, your `tasks.json` may contain a subset of above tasks.
 >
-> For customization, some tasks directly contain `args` and some tasks have `args` in their inputs. All the `args` can be editted. See each section of task definition about the `args` schema.
-
-### TeamsFx Variable Reference
-Like [VS Code variable reference](https://code.visualstudio.com/docs/editor/variables-reference), TeamsFx has pre-defined some variables to be referenced in the **`inputs`** section.
-| Variable | Description
-|--|--
-| `${teamsfx:workspaceFolder}` | The path of the folder opened in VS Code.
-| `${teamsfx:botTunnelEndpoint}` | The tunnel endpoint for bot that is created in **Start local tunnel** task.
-| `${teamsfx:ngrokBinFolder}` | The ngrok bin folder installed by TeamsFx. If teamsfx cannot find ngrok, it will automatically download ngrok and return the ngrok bin folder.
-| `${auto}` | A placeholder. TeamsFx will automatically resolve its value.
+> For customization, all *debug-* tasks contain `args` as inputs. See each section of task definition about the `args` schema.
 
 ## Task Definition
 This sections shows the details of each task.
 
 ### Start Teams App Locally
 
+This task is the entry point of all other tasks. It represents the full flow to launch Teams app locally. If you'd like to skip any step(s), just comment it out, e.g.,
+
 ```json
 {
     "label": "Start Teams App Locally",
     "dependsOn": [
         "Validate & Install prerequisites",
-        "Install NPM packages",
+        //// comment out any step(s) you'd like to skip
+        // "Install NPM packages",
         "Install Azure Functions binding extensions",
         "Start local tunnel",
-        "Prepare Teams App dependencies",
+        "Set up Tab",
+        "Set up Bot",
+        "Set up SSO",
         "Build & Upload Teams manifest",
         "Start services"
     ],
@@ -53,88 +51,101 @@ This sections shows the details of each task.
 
 ### Validate & Install prerequisites
 
+This task is to validate and install prerequisites that will be used in followed local debug steps. If you'd like to skip checking any prerequisite(s), just comment it out.
+
+| Arguments       | type   | required | description                                                                                                                               |
+|-----------------|--------|----------|------------------------------------------------------------------------------------------------------------|
+| prerequisites   | array  | required | The enabled prerequisite checkers. Checkers: nodejs, m365Account, devCert, azureFunc, ngrok, dotnet, portOccupancy |
+| portOccupancy   | array  | required | The ports to check if they are in use.                                                                    |
+
+| prerequisites  | description |
+|----------------|------------------------------------------------------------------------------------------------------------|
+| nodejs | Validate if Node.js is installed. |
+| m365Account | Sign-in prompt for Microsoft 365 account, then validate if the account enables the sideloading permission. |
+| devCert | Install localhost SSL certificate. It's used to serve the development sites over HTTPS to debug the Tab app in Teams. |
+| azureFunc | Install Azure Functions Core Tools. It's used to serve Azure Functions hosted project locally. |
+| ngrok | Install Ngrok. Bot project requires a public message endpoint, and ngrok can help create public tunnel for your local service. |
+| dotnet | Ensure .NET Core SDK is installed. TeamsFx Azure Functions project depends on extra .NET binding extensions for HTTP trigger authorization. |
+| portOccupancy | Validate available ports to ensure those local debug ones are not occupied. |
+
 #### Sample
 
 ```json
-"tasks": [
-    {
-        "label": "Validate & Install prerequisites",
-        "type": "shell",
-        "command": "exit ${input:validate-and-install-prerequisites}"
-    }
-],
-"inputs": [
 {
-        "id": "validate-and-install-prerequisites",
-        "type": "command",
-        "command": "fx-extension.check-prerequisites",
-        "args": {
-            "prerequisites": [
-               "nodejs",
-               "m365Account",
-               "devCert",
-               "func",
-               "ngrok",
-               "ports"
-            ],
-            "ports": [53000, 3978, 9239]
-        }
+    "label": "Validate & Install prerequisites",
+    "type": "teamsfx",
+    "command": "debug-check-prerequisites",
+    "args": {
+        "prerequisites": [
+            "nodejs",
+            "m365Account",
+            "func",
+            //// comment out any checker(s) you'd like to skip
+            // "ngrok",
+            "portOccupancy"
+        ],
+        "portOccupancy": [
+            53000, // tab service port
+            3978, // bot service port
+            //// add or update your own port(s) to be validated
+            // 9239, // bot debug port
+            2233
+        ]
     }
-]
+},
 ```
 
-#### Arguments
-| Arguments       | type   | required | description                                                                                                                               |
-|-----------------|--------|----------|------------------------------------------------------------------------------------------------------------|
-| prerequisites   | array  | required | The enabled prerequisite checkers. Checkers: nodejs, m365Account, devCert, azureFunc, dotnet, ngrok, ports |
-| ports           | array  | required | The ports to check if they are in use.                                                                     |
+For newly created project, there may be following ports to be validated:
+- 53000: the default port for local tab service
+- 3978: the default port for local bot service
+- 9239: the default debugger port for local bot service
+- 7071: the default port for local api/backend service
+- 9229: the default debugger port for local api/backend service
 
 ### Install NPM packages
 
-#### Sample
-```json
-"tasks": [
-    {
-        "label": "Install NPM packages",
-        "type": "shell",
-        "command": "exit ${input:install-npm-packages}"
-    }
-],
-"inputs": [
-    {
-        "id": "install-npm-packages",
-        "type": "command",
-        "command": "fx-extension.npm-install",
-        "args": {
-            "projects": [
-                {
-                    "npmInstallArgs": ["--no-audit"],
-                    "cwd": "${teamsfx:workspaceFolder}/tabs"
-                },
-                {
-                    "npmInstallArgs": ["--no-audit"],
-                    "cwd": "${teamsfx:workspaceFolder}/bot"
-                }
-            ],
-            "forceUpdate": false
-        }
-    }
-```
+This task is to install npm packages for all sub projects.
 
-#### Arguments
 | Arguments       | Type    | Required | Description                                                                                                   |
 |-----------------|---------|----------|---------------------------------------------------------------------------------------------------------------|
 | projects        | array   | required | The configuration for each subproject.                                                                        |
-| forceUpdate     | boolean | optional | Default: false. The `fx-extension.npm-install` command will skip to install the dependencies if they are not changed. If force update equals to `true`, the npm install command will always be executed. |
+| forceUpdate     | boolean | optional | Default: false. *false*: only install when dependency changes. *true*: always run npm install script.|
 
-##### Project Configuration
-| Arguments       | Type   | Required | Description                                                                                                     |
+| projects        | Type   | Required | Description                                                                                                     |
 |-----------------|--------|----------|-----------------------------------------------------------------------------------------------------------------|
 | npmInstallArgs  | array  | optional | The args of the `npm install` command. e.g. `["--no-audit"]` means execute the `npm install --no-audit` command.|
 | cwd             | string | required | Target folder.                                                                                                  |
 
+#### Sample
+```json
+{
+    "label": "Install NPM packages",
+    "type": "teamsfx",
+    "command": "debug-npm-install",
+    "args": {
+        "projects": [
+            {
+                "cwd": "${workspaceFolder}/tabs",
+                "npmInstallArgs": [
+                    "--no-audit",
+                    // use your own npm install args
+                    "--registry=https://my-npm-reg/..."
+                ],
+            },
+            {
+                "cwd": "${workspaceFolder}/bot",
+                "npmInstallArgs": ["--no-audit"],
+            }
+        ],
+        "forceUpdate": false
+    }
+}
+```
 
 ### Install Azure Functions binding extensions
+
+This task is to install TeamsFx Azure Functions binding extensions for your backend API project. It's a VSCode built-in `shell` task so you can follow the [VSCode doc](https://code.visualstudio.com/docs/editor/tasks#_custom-tasks) to customize your own options.
+
 #### Sample
 ```json
 {
@@ -152,125 +163,134 @@ This sections shows the details of each task.
     }
 }
 ```
-#### Arguments
-User can modify `env.path` to a custom dotnet path.
+
+> Note: the `${command:fx-extension.get-dotnet-path}` variable reference is to get dotnet path installed by Teams Toolkit (from the *Validate & Install prerequisites* task).
 
 ### Start local tunnel
+
+This task is to start local tunnel service (ngrok) to make your local bot message endpoint public.
+
+| Arguments       | Type    | Required | Description                                                                                                                                                                                             |
+|-----------------|---------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| configFile      | string  | required | The ngrok config file path. Teams Toolkit will automatically generate one to `.fx/configs/ngrok.yml` and you can also use your own config. The config file schema can be found in [ngrok document](https://ngrok.com/docs/ngrok-agent/config#config-ngrok-tunnel-definitions). |
+| useGlobalNgrok  | boolean | optional | Default: false. *false*: use the ngrok installed by Teams Toolkit. *true*: use global ngrok from PATH. |
+| tunnelName      | string  | optional | Default: "bot". The name of ngrok tunnel to be started, need to align with the one defined in ngrok config file. The default value is "*bot*" which aligns with the one in `.fx/configs/ngrok.yml`. |
+| reuse           | boolean | optional | Default: false. *false*: auto terminate this task when debug stops. *true*: keep the task executing when debug stops. |
+
 #### Sample
 ```json
 {
     "label": "Start local tunnel",
     "type": "teamsfx",
-    "command": "start-local-tunnel",
+    "command": "debug-start-local-tunnel",
     "args": {
-        "configFile": "${teamsfx:workspaceFolder}/.fx/configs/ngrok.yml",
-        "binFolder": "${teamsfx:ngrokBinFolder}",
-        "reuse": false
+        "configFile": ".fx/configs/ngrok.yml",
+        "useGlobalNgrok": false,
+        // "tunnelName": "bot" // the tunnel name defined in ngrok.yml
+        // "reuse": false // false: auto-terminate when debug stops | true: keep executing when debug stops
     },
     "isBackground": true,
     "problemMatcher": "$teamsfx-local-tunnel-watch",
-    "presentation": {
-        "reveal": "silent"
-     }
+},
+```
+
+### Set up Tab
+
+This task is to prepare local launch information for Tab.
+
+| Arguments | Type | Required | Description |
+|--|--|--|--|
+| tabBaseUrl | string | required | The base url that the Tab app will be hosted on. |
+
+#### Sample
+```json
+{
+    "label": "Set up Tab",
+    "type": "teamsfx",
+    "command": "debug-set-up-tab",
+    "args": {
+        "baseUrl": "https://localhost:53000",
+        //// or use your own local port
+        // "baseUrl": "https://localhost:23000",
+    }
 }
 ```
 
-#### Arguments
+### Set up Bot
 
-| Arguments       | Type    | Required | Description                                                                                                                                                                                             |
-|-----------------|---------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| configFile      | string  | required | The ngrok config file path. It should include the bot tunnel config. The config file schema can be found in [this document](https://ngrok.com/docs/ngrok-agent/config#config-ngrok-tunnel-definitions ) |
-| binFolder       | string  | required | The ngrok bin folder.                                                                                                                                                                                   |
-| reuse           | boolean | optional | Default: false. The value `false` means to auto terminate this task when debug stops. The value `true` means to keep the task executing when debug stops.                                               |
+This task is to register resources and prepare local launch information for Bot.
 
-
-
-### Prepare Teams App dependencies
+| Arguments | Type | Required | Description |
+|--|--|--|--|
+| botId                | string | optional | The AAD app client id for bot. Set this config to use an existing bot. |
+| botPassword          | string | optional | The AAD app client secret for bot. Set this config to use an existing bot. |
+| botMessagingEndpoint | string | required | The bot messaging endpoint. |
 
 #### Sample
 ```json
-"tasks": [
-    {
-        "label": "Prepare Teams App dependencies",
-        "type": "shell",
-        "command": "exit ${input:prepare-teams-app-dependencies}",
-        "presentation": {
-            "reveal": "never"
-        }
+{
+    "label": "Set up Bot",
+    "type": "teamsfx",
+    "command": "debug-set-up-bot",
+    "args": {
+        //// Use your own AAD App for bot
+        // "botId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+        //// Your own AAD secret as plain text
+        // "botPassword": "your-client-secret",
+        //// or from environment variable
+        // "botPassword": "${env:YOUR_CLIENT_SECRET}",
+        "botMessagingEndpoint": "api/messages",
     }
-],
-"inputs": [
-    {
-        "id": "prepare-teams-app-dependencies",
-        "type": "command",
-        "command": "fx-extension.prepare-app-dependencies",
-        "args": {
-            "enabledSteps": [
-                "registerBot",
-                "registerSSOAAD",
-                "generateEnv"
-            ],
-            "appConfigs": {
-                "tabBaseUrl": "https://localhost:53000",
-                "aadObjectId": "${auto}",
-                "aadClientId": "${auto}",
-                "aadClientSecret": "${auto}",
-                "botId": "${auto}",
-                "botPassword": "${auto}",
-                "botMessagingEndpoint": "${teamsfx:botTunnelEndpoint}/api/messages"
-            }
-        }
-    }
-]
+}
 ```
 
-#### Arguments
-| Argument | Type | Required | Description
-|--|--|--|--
-| `enabledSteps` | array of string | required | The running steps. The values are pre-defined by TeamsFx. <br/> `registerBot`: register a Bot. <br/> `registerSSOAAD`: register an AAD app for SSO. <br/> `generateEnv`: generate the environment variables for local services.
-| `appConfigs` | object | required | The configurations.
+### Set up SSO
 
-##### appConfigs
-| Argument | Type | Required | Description
-|--|--|--|--
-| `tabBaseUrl` | string | required | The base url that the Tab app will be hosted on.
-| `aadObjectId` | string | optional | The object id of the AAD app for SSO. Set this config to use an existing AAD app. If the value is `${auto}`, TeamsFx will register an AAD app.
-| `aadClientId` | string | optional | The client id of the AAD app for SSO. Set this config to use an existing AAD app. If the value is `${auto}`, TeamsFx will register an AAD app.
-| `aadClientSecret` | string | optional | The client secret of the AAD app for SSO. Set this config to use an existing AAD app. If the value is `${auto}`, TeamsFx will register an AAD app.
-| `botId` | string | optional | The bot id. Set this config to use an existing bot. If the value is `${auto}`, TeamsFx will register a bot.
-| `botPassword` | string | optional | The bot password. Set this config to use an existing bot. If the value is `${auto}`, TeamsFx will register a bot.
-| `botMessagingEndpoint` | string | required | The bot messaging endpoint.
+This task is to register resources and prepare local launch information for SSO functionality.
+
+| Arguments | Type | Required | Description |
+|--|--|--|--|
+| clientId            | string | optional | The AAD app client id for SSO. Set this config to use an existing AAD App. |
+| clientSecret        | string | optional | The AAD app client secret for SSO. Set this config to use an existing AAD App. |
+| objectId            | string | optional | The AAD app object id for SSO. Set this config to use an existing AAD App. |
+| accessAsUserScopeId | string | optional | The AAD app access_as_user scope id for SSO. Set this config to use an existing AAD App. |
+
+#### Sample
+```json
+{
+    "label": "Set up SSO",
+    "type": "teamsfx",
+    "command": "debug-set-up-sso",
+    "args": {
+        //// Use your own AAD App for SSO
+        // "clientId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+        // "clientSecret": "plain-text or ${env:YOUR_CLIENT_SECRET}",
+        // "objectId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+        // "accessAsUserScopeId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    }
+}
+```
 
 ### Build & Upload Teams manifest
 
+This task is to build then upload Teams App manifest. If you specfic your own app package path, it skips building package but directly upload your own package.
+
+| Argument | Type | Required | Description |
+|--|--|--|--|
+| `appPackagePath` | string | optional | Teams manifest app package path. If undefined, TeamsFx will build and upload the manifest according to the template in `templates/appPackage/manifest.template.json`. If the value is a `.zip` file, TeamsFx will upload the manifest without building. |
+
 #### Sample
 ```json
-"tasks": [
-    {
-        "label": "Build & Upload teams manifest",
-        "type": "shell",
-        "command": "exit ${input:build-and-upload-teams-manifest}",
-        "presentation": {
-            "reveal": "never"
-        }
+{
+    "label": "Build & Upload Teams manifest",
+    "type": "teamsfx",
+    "command": "debug-prepare-manifest",
+    "args": {
+        //// Use your own app package
+        // "appPackagePath": "somepath.zip"
     },
-],
-"inputs": [
-    {
-        "id": "build-and-upload-teams-manifest",
-        "type": "command",
-        "command": "fx-extension.prepare-manifest",
-        "args": {
-            "manifestPackagePath": "${auto}"
-        }
-    }
-]
+}
 ```
-
-#### Arguments
-| Argument | Type | Required | Description
-|--|--|--|--
-| `manifestPackagePath` | string | required | Teams manifest app package path. <br/> If the value is `${auto}`, TeamsFx will build and upload the manifest according to the template in `templates/appPackage/manifest.template.json`. <br/> If the value is a folder, TeamsFx will build and upload the specified manifest. <br/> If the value is a `.zip` file, TeamsFx will upload the manifest without building.
 
 ### Start services
 #### Sample
@@ -369,7 +389,7 @@ For frontend:
 
 For bot:
 1. Change the `ports` in the `Validate & Install prerequisites` task.
-1. Update the bot tunnel in the ngrok config file `.fx/config/ngrok.yml`.
+1. Update the bot tunnel in the ngrok config file `.fx/configs/ngrok.yml`.
 1. Set the port value in bot service code or set the port environment variable in `bot/.env.teamsfx.local`.
 
 For backend:
