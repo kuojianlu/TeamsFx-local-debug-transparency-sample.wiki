@@ -4,7 +4,7 @@ A TeamsFx project has pre-defined a set of VSCode tasks in its `.vscode/tasks.js
 
 ## Overall Contract
 
-Aligning with the official VSCode schema, the `tasks.json` contains **`tasks`** top-level propertie, which defines all the tasks and execution sequence used by Teams Toolkit. Following shows the summary of those pre-defined tasks:
+Aligning with the official VSCode schema, the `tasks.json` contains **`tasks`** top-level properties, which defines all the tasks and execution sequence used by Teams Toolkit. Following shows the summary of those pre-defined tasks:
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Task&nbsp;Label&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description |
 |-----|-----|
@@ -13,8 +13,8 @@ Aligning with the official VSCode schema, the `tasks.json` contains **`tasks`** 
 | **Install NPM packages** | NPM install for each sub-project. |
 | **Install Azure Functions binding extensions** | Install extension for Azure Functions sub-project. |
 | **Start local tunnel** | Start local tunneling for bot sub-project. |
-| **Set up Tab** | Prepare local launch information for Tab. |
-| **Set up Bot** | Register resources and prepare local launch information for Bot. |
+| **Set up tab** | Prepare local launch information for Tab. |
+| **Set up bot** | Register resources and prepare local launch information for Bot. |
 | **Set up SSO** | Register resources and prepare local launch information for SSO functionality. |
 | **Build & Upload Teams manifest** | Build then upload Teams App manifest. |
 | **Start services** | Launch all local services. |
