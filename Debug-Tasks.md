@@ -383,40 +383,32 @@ This task is to build then upload Teams App manifest. If you specfic your own ap
 ## Frequently Asked Questions
 ### How to customize the service ports?
 For frontend:
-1. Change the `ports` in the `Validate & Install prerequisites` task.
-2. Set the `baseUrl` config in `.vscode/tasks.json`.
+1. Change `portOccupancy` argument in `Validate & Install prerequisites` task.
+2. Set `baseUrl` argument in `Set up tab` task.
 
 For bot:
-1. Change the `ports` in the `Validate & Install prerequisites` task.
-1. Update the bot tunnel in the ngrok config file `.fx/configs/ngrok.yml`.
 1. Set the port value in bot service code or set the port environment variable in `bot/.env.teamsfx.local`.
+2. Change `portOccupancy` argument in `Validate & Install prerequisites` task.
+3. Change `ngrokArgs` argument in `Start local tunnel` task.
 
 For backend:
-1. Change the `ports` in the `Validate & Install prerequisites` task.
 1. Set the port value in the start script in `api/package.json`.
-2. If SSO is enabled, set the `REACT_APP_FUNC_ENDPOINT` environment variable in `tabs/.env.teamsfx.local`, set the `API_ENDPOINT` environment variable in `api/.env.teamsfx.local`.
-3. If SSO is enabled and bot is included, set the `API_ENDPOINT` environment variable in `bot/.env.teamsfx.local`.
+2. Change `portOccupancy` argument in `Validate & Install prerequisites` task.
+3. If SSO is enabled, set the `REACT_APP_FUNC_ENDPOINT` environment variable in `tabs/.env.teamsfx.local`, and set the `API_ENDPOINT` environment variable in `api/.env.teamsfx.local`.
+4. If SSO is enabled and bot is included, set the `API_ENDPOINT` environment variable in `bot/.env.teamsfx.local`.
 
 ### How to use the existing AAD app for SSO?
-Method 1:
-1. Set the `aadObjectId`, `aadClientId`, `aadClientSecret` config in `.vscode/tasks.json`.
-
-Method 2:
-1. Set the `aadObjectId`, `aadClientId` config in `.vscode/tasks.json`.
+1. Set `objectId`, `clientId`, `clientSecret` and `accessAsUserScopeId` arguments in `Set up SSO` task. For `clientSecret`, use plain text or environment variable reference like `${env:CLIENT_SECRET}`.
 2. If bot is included, set the `M365_CLIENT_SECRET` environment variable in `bot/.env.teamsfx.local`.
 3. If backend is included, set the `M365_CLIENT_SECRET` environment variable in `api/.env.teamsfx.local`.
 
 ### How to use the existing bot?
-Method 1:
-1. Set the `botId`, `botPassword` config in `.vscode/tasks.json`.
-
-Method 2:
-1. Set the `botId` config in `.vscode/tasks.json`.
-2. set the `BOT_PASSWORD` environment variable in `bot/.env.teamsfx.local`.
+1. Set `botId` and `botPassword` arguments in `Set up bot` task.
 
 ### How to use my own bot messaging endpoint?
 1. Remove `Start local tunnel` dependency from `Start Teams App Locally` task.
-2. Set the `botMessagingEndpoint` config in `.vscode/tasks.json`.
+2. Remove `ngrok` option in `prerequisites` argument in `Validate & install prerequisites` task.
+3. Set the `botMessagingEndpoint` argument in `Set up bot` task.
 
 ### How to install the packages for an existing app which the package manager is not npm?
 If the package manager is yarn, PNPM or other tools, user can use a self-defined task instead.
