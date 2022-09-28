@@ -222,8 +222,8 @@ This task is to register resources and prepare local launch information for Bot.
 
 | Arguments | Type | Required | Description |
 |--|--|--|--|
-| botId                | string | optional | The AAD app client id for bot. Set this config to use an existing bot. |
-| botPassword          | string | optional | The AAD app client secret for bot. Set this config to use an existing bot. |
+| botId                | string | optional | The AAD app client id for bot. Set this argument to use an existing bot. |
+| botPassword          | string | optional | The AAD app client secret for bot. Set this argument to use an existing bot. |
 | botMessagingEndpoint | string | required | The bot messaging endpoint. |
 
 #### Sample
@@ -250,10 +250,10 @@ This task is to register resources and prepare local launch information for SSO 
 
 | Arguments | Type | Required | Description |
 |--|--|--|--|
-| clientId            | string | optional | The AAD app client id for SSO. Set this config to use an existing AAD App. |
-| clientSecret        | string | optional | The AAD app client secret for SSO. Set this config to use an existing AAD App. |
-| objectId            | string | optional | The AAD app object id for SSO. Set this config to use an existing AAD App. |
-| accessAsUserScopeId | string | optional | The AAD app access_as_user scope id for SSO. Set this config to use an existing AAD App. |
+| clientId            | string | optional | The AAD app client id for SSO. Set this argument to use an existing AAD App. |
+| clientSecret        | string | optional | The AAD app client secret for SSO. Set this argument to use an existing AAD App. |
+| objectId            | string | optional | The AAD app object id for SSO. Set this argument to use an existing AAD App. |
+| accessAsUserScopeId | string | optional | The AAD app access_as_user scope id for SSO. Set this argument to use an existing AAD App. |
 
 #### Sample
 ```json
@@ -277,7 +277,7 @@ This task is to build then upload Teams App manifest. If you specfic your own ap
 
 | Argument | Type | Required | Description |
 |--|--|--|--|
-| `appPackagePath` | string | optional | Teams manifest app package path. If undefined, TeamsFx will build and upload the manifest according to the template in `templates/appPackage/manifest.template.json`. If the value is a `.zip` file, TeamsFx will upload the manifest without building. |
+| `appPackagePath` | string | optional | Teams app package path. If undefined, TeamsFx will build and upload the manifest according to the template in `templates/appPackage/manifest.template.json`. If the value is a `.zip` file path, TeamsFx will upload the Teams app package without building. |
 
 #### Sample
 ```json
@@ -286,8 +286,8 @@ This task is to build then upload Teams App manifest. If you specfic your own ap
     "type": "teamsfx",
     "command": "debug-prepare-manifest",
     "args": {
-        //// Use your own app package
-        // "appPackagePath": "somepath.zip"
+        //// Enter your own Teams app package path if using the existing Teams manifest. ////
+        // "appPackagePath": "/path/to/your/appPackage.zip"
     },
 }
 ```
