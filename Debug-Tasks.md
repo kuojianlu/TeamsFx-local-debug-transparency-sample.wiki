@@ -13,9 +13,9 @@ Aligning with the official VSCode schema, the `tasks.json` contains **`tasks`** 
 | **Install NPM packages** | NPM install for each sub-project. |
 | **Install Azure Functions binding extensions** | Install extension for Azure Functions sub-project. |
 | **Start local tunnel** | Start local tunneling for bot sub-project. |
-| **Setup Tab** | Prepare local launch information for Tab. |
-| **Setup Bot** | Register resources and prepare local launch information for Bot. |
-| **Setup SSO** | Register resources and prepare local launch information for SSO functionality. |
+| **Set up Tab** | Prepare local launch information for Tab. |
+| **Set up Bot** | Register resources and prepare local launch information for Bot. |
+| **Set up SSO** | Register resources and prepare local launch information for SSO functionality. |
 | **Build & Upload Teams manifest** | Build then upload Teams App manifest. |
 | **Start services** | Launch all local services. |
 
@@ -200,7 +200,7 @@ This task is to prepare local launch information for Tab.
 
 | Arguments | Type | Required | Description |
 |--|--|--|--|
-| tabBaseUrl | string | required | The base url that the Tab app will be hosted on. |
+| baseUrl | string | required | The base url that the Tab app will be hosted on. |
 
 #### Sample
 ```json
@@ -384,8 +384,7 @@ This task is to build then upload Teams App manifest. If you specfic your own ap
 ### How to customize the service ports?
 For frontend:
 1. Change the `ports` in the `Validate & Install prerequisites` task.
-1. Set the `PORT` environment variable in `tabs/.env.teamsfx.local`.
-2. Set the `tabBaseUrl` config in `.vscode/tasks.json`.
+2. Set the `baseUrl` config in `.vscode/tasks.json`.
 
 For bot:
 1. Change the `ports` in the `Validate & Install prerequisites` task.
@@ -394,9 +393,9 @@ For bot:
 
 For backend:
 1. Change the `ports` in the `Validate & Install prerequisites` task.
-1. Set the port value in the start script in api/package.json.
+1. Set the port value in the start script in `api/package.json`.
 2. If SSO is enabled, set the `REACT_APP_FUNC_ENDPOINT` environment variable in `tabs/.env.teamsfx.local`, set the `API_ENDPOINT` environment variable in `api/.env.teamsfx.local`.
-3. If SSO is enabled and bot is included, set set the `API_ENDPOINT` environment variable in `bot/.env.teamsfx.local`.
+3. If SSO is enabled and bot is included, set the `API_ENDPOINT` environment variable in `bot/.env.teamsfx.local`.
 
 ### How to use the existing AAD app for SSO?
 Method 1:
