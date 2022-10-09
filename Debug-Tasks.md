@@ -8,7 +8,7 @@ A TeamsFx project has pre-defined a set of VSCode tasks in its `.vscode/tasks.js
 
 Aligning with the official VSCode schema, the `tasks.json` contains **`tasks`** top-level properties, which defines all the tasks and execution sequence used by Teams Toolkit. Following shows the summary of those pre-defined tasks:
 
-| Task Label<br>*(Type:Command)* | Description |
+| Task Label<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*(Type:Command)*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description |
 |-----|-----|
 | **Start Teams App Locally** | The entry task of debug, to be referenced by `launch.json`. |
 | **Validate & Install prerequisites**<br>(*teamsfx:debug-check-prerequisites*) | Check and auto-resolve prerequisites required by local debug. |
